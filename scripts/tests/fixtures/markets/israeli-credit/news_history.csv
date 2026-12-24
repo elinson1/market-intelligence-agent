@@ -1,0 +1,8 @@
+﻿date,source,title,link,first_seen,in_digest,digest_date
+2026-11-20,Example News,Example Bank opens a test branch,https://news.example.com/credit-old-1,2026-11-20,no,
+2026-11-17,Example Daily,Sample Lender publishes a made-up loan report,https://news.example.com/credit-old-2,2026-11-20,no,
+2026-11-25,Example Weekly,Test survey covers invented card fees,https://news.example.com/credit-cards,2026-11-24,yes,2026-11-24
+2026-11-23,Example News,Test rate decision: invented rate stays the same,https://news.example.com/credit-rate,2026-11-24,yes,2026-11-24
+2026-11-28,Example News,Example Bank reports a made-up quarterly profit,https://news.example.com/credit-profit,2026-11-29,yes,2026-11-29
+2026-11-27,Example Daily,Sample Lender plans a test bond issue,https://news.example.com/credit-bond,2026-11-29,yes,2026-11-29
+2026-11-26,Example News,Made-up mortgage figures rise in the test month,https://news.example.com/credit-mortgages,2026-11-29,yes,2026-11-29

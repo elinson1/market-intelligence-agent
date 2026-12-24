@@ -1,0 +1,258 @@
+# markets/israeli-credit/config.yaml
+# Converted from specs/Israeli Credit Market Config.docx (approved by Michael)
+# The agent searches only the sources listed here and never adds sources by itself.
+
+market_id: israeli-credit
+market_name: Israeli Credit Market
+
+region:
+  market_region: Israel
+  company_origin: Any player active in Israel, wherever it comes from
+
+languages:
+  search: [Hebrew, English]
+  write: English
+
+sources:
+  official:
+    - Bank of Israel (incl. Banking Supervision)
+    - Capital Market, Insurance and Savings Authority (רשות שוק ההון, ביטוח וחיסכון)
+    - Central Bureau of Statistics
+    - Ministry of Finance
+    - Competition Authority
+  company_filings:
+    - Maya (TASE)
+    - Magna (Israel Securities Authority)
+    - Company investor relations pages and investor decks
+  hebrew_press:
+    - Globes
+    - Calcalist
+    - TheMarker
+    - Bizportal
+    - Ynet
+  english_press:
+    - Reuters
+    - Bloomberg
+    - Times of Israel
+    - Jerusalem Post
+    - Haaretz
+    - Ynetnews
+  rating_agencies:
+    - Maalot S&P
+    - Midroog
+
+keywords:
+  credit_in_general:
+    he: [אשראי, הלוואות]
+    en: [credit, loans, lending]
+  mortgages:
+    he: [משכנתאות]
+    en: [mortgages]
+  consumer_credit:
+    he: [אשראי צרכני, כרטיסי אשראי]
+    en: [consumer credit, credit cards]
+  business_credit:
+    he: [אשראי עסקי, 'אג"ח קונצרניות']
+    en: [business loans, corporate bonds]
+  small_and_medium_businesses:
+    he: [עסקים קטנים ובינוניים, הלוואה בערבות מדינה]
+    en: [SME loans, small business lending, state-guaranteed loans]
+  large_companies:
+    he: [לווים גדולים, ריכוזיות אשראי]
+    en: [large borrowers, credit concentration]
+  rates:
+    he: [ריבית בנק ישראל, פריים]
+    en: [interest rate, prime rate]
+  regulation:
+    he: [הפיקוח על הבנקים, רגולציה]
+    en: [banking supervision, regulation]
+  nonbank_and_fintech:
+    he: [אשראי חוץ בנקאי, פינטק]
+    en: [nonbank credit, fintech]
+  credit_quality:
+    he: [חובות בעייתיים, הפרשה להפסדי אשראי]
+    en: [bad debt, credit losses]
+  construction_and_real_estate_finance:
+    he: [ליווי בנייה, 'מימון נדל"ן']
+    en: [construction finance, real estate lending]
+  competition_and_new_banks:
+    he: [בנק דיגיטלי, תחרות בבנקאות]
+    en: [digital bank, banking competition]
+  deals:
+    he: [מיזוג, רכישה]
+    en: [merger, acquisition]
+  bank_taxes_and_profits:
+    he: [מס על הבנקים, רווחי הבנקים]
+    en: [bank surtax, bank profits]
+  sanctions_and_geopolitical_risk:
+    he: [סנקציות]
+    en: [sanctions banks]
+
+# Deck sources Michael checks by hand. They have no working feed or news
+# coverage, so the weekly news collector does not look for them.
+deck_only_sources:
+  - Maya (TASE)
+  - Magna (Israel Securities Authority)
+  - Maalot S&P
+  - Midroog
+
+key_players:
+  big_five_banks: [Leumi, Hapoalim, Mizrahi-Tefahot, Discount, First International (FIBI)]
+  smaller_and_new_banks: [Jerusalem Bank, One Zero, Esh, Revolut Israel]
+  credit_card_companies: [Isracard, Max, Cal]
+  nonbank_lenders: [Menora Mivtachim, Harel, Phoenix, Clal, Migdal, Peninsula, Tarya, Blender, Mimun Yashir, Altshuler Shaham, Meitav]
+  regulators: [Bank of Israel (BoI), 'Capital Market, Insurance and Savings Authority']
+
+# Hebrew names of key_players, approved 2026-11-24.
+#   search: one Hebrew Google News query (searches the whole article)
+#   match:  terms that make a Hebrew feed item count as relevant. Whole word only,
+#           with Hebrew prefixes (ו ה ב ל מ ש כ) allowed, so "ולאומי" counts but
+#           "בינלאומי" and "טריאתלון" do not
+#           Latin names (MAX) must be in capitals, as a whole word
+# Short generic names (לאומי, מקס, כאל, כלל, מגדל, הראל) are left out on purpose.
+# Nonbank lenders are matched only, not searched.
+key_players_he:
+  # big five banks
+  Leumi:            {search: בנק לאומי, match: [בנק לאומי]}
+  Hapoalim:         {search: בנק הפועלים, match: [בנק הפועלים]}
+  Mizrahi-Tefahot:  {search: מזרחי טפחות, match: [טפחות]}
+  Discount:         {search: בנק דיסקונט, match: [דיסקונט]}
+  FIBI:             {search: הבנק הבינלאומי, match: [הבנק הבינלאומי, בנק הבינלאומי, הבינלאומי הראשון]}
+  # smaller and digital banks
+  Jerusalem Bank:   {search: בנק ירושלים, match: [בנק ירושלים]}
+  One Zero:         {search: וואן זירו, match: [וואן זירו]}
+  Esh:              {search: בנק אש, match: [בנק אש]}
+  Revolut Israel:   {search: רבולוט, match: [רבולוט]}
+  # credit card companies (לאומי קארד is Max's former name)
+  Isracard:         {search: ישראכרט, match: [ישראכרט]}
+  Max:              {search: מקס איט, match: [מקס איט, לאומי קארד, MAX]}
+  Cal:              {search: כרטיסי אשראי לישראל, match: [כרטיסי אשראי לישראל, חברת כאל]}
+  # nonbank lenders (match only)
+  Menora Mivtachim: {match: [מנורה מבטחים]}
+  Harel:            {match: [הראל השקעות, הראל ביטוח]}
+  Phoenix:          {match: [הפניקס]}
+  Clal:             {match: [כלל ביטוח, כלל החזקות]}
+  Migdal:           {match: [מגדל ביטוח, מגדל אחזקות]}
+  Peninsula:        {match: [פנינסולה]}
+  Tarya:            {match: [טריא]}
+  Blender:          {match: [בלנדר]}
+  Mimun Yashir:     {match: [מימון ישיר]}
+  Altshuler Shaham: {match: [אלטשולר שחם]}
+  Meitav:           {match: [מיטב בית השקעות, מיטב השקעות]}
+  # regulators
+  Bank of Israel:   {search: בנק ישראל, match: [בנק ישראל]}
+  CMISA:            {search: רשות שוק ההון, match: [רשות שוק ההון]}
+
+# Seconds to wait between Google News queries (lowers the risk of HTTP 429)
+gn_pause_seconds: 2
+
+metrics:
+  market_size: Total credit to the private sector and its growth
+  segment_split: Business, mortgages, consumer, bonds and nonbank credit
+  market_shares: Each bank's share of credit, and nonbank lenders' total share
+  rates: Bank of Israel rate, prime, average mortgage and consumer loan rates
+  credit_quality: Problem debt ratio and credit loss provisions
+  bank_performance: Profit, return on equity and efficiency ratio for the big five
+  mortgage_activity: New mortgages issued each month
+  credit_to_gdp: Compared with the OECD average
+  capital_ratios: Each bank's CET1
+  smb_credit: Credit to small and medium businesses
+  corporate_bond_issuance: Amount companies raise on TASE each month
+
+lookback_days: 7
+repeat_check_weeks: 5
+# Titles at or above this similarity (0 to 1) to a history row count as a repeat
+repeat_title_similarity: 0.85
+
+# Market-specific wording the weekly digest uses (.claude/commands/digest.md)
+digest:
+  # what counts as "about the market"; other items are dropped
+  scope: credit, lending, banks and their results, rates, regulation, nonbank lenders, deals, credit risk
+  # order of importance for a strategy consultant following this market
+  ranking:
+    - official decisions and data
+    - big-five and card-company results
+    - regulation
+    - major deals
+    - credit-quality signals
+  # key_players groups where every company that publishes results gets its own New releases item
+  results_groups: [big_five_banks, credit_card_companies]
+  results_roundup_example: a Globes big-five roundup
+  # currency for amounts, written with B, M, T (NIS 3B, NIS 950M)
+  currency: NIS
+
+# Publications and results for the digest's "New releases" section
+new_releases_to_watch:
+  - BoI rate decisions and reports
+  - Banking Supervision quarterly data
+  - Big-five and credit-card company results
+  - CBS releases
+
+# Appended to every English keyword in Google News queries (e.g. "credit Israel").
+# Hebrew queries are sent as written. Set to "" to turn off.
+
+# Google News edition for each keyword language (hl, gl, ceid)
+google_news_editions:
+  he: {hl: iw, gl: IL, ceid: "IL:iw"}
+  en: {hl: en-US, gl: US, ceid: "US:en"}
+en_query_suffix: Israel
+
+# ---- News collector (scripts/collect_news.py) ----
+
+# Keywords inside these phrases do not count as a match (e.g. "prime" in
+# "Prime Minister"). Also excluded from Google News queries.
+exclude_phrases: ["prime minister", "west bank"]
+
+# The collector can run daily; each run adds new items to the current week's
+# file markets/<id>/news/<week start date>_news.csv
+week_start: sunday
+collector_task_since: 2026-11-24   # the day the scheduled collector task was created
+
+# Domains used to accept Google News results. A result is kept only if its
+# publisher host ends with one of these. Unlisted domains are dropped.
+source_domains:
+  Bank of Israel: [boi.org.il]
+  Government (Capital Market Authority, Ministry of Finance, Competition Authority): [www.gov.il, mof.gov.il]
+  Central Bureau of Statistics: [cbs.gov.il]
+  Maya (TASE): [maya.tase.co.il]
+  Magna (ISA): [magna.isa.gov.il, isa.gov.il]
+  Globes: [globes.co.il]            # includes en.globes.co.il
+  Calcalist: [calcalist.co.il, calcalistech.com]
+  TheMarker: [themarker.com]
+  Bizportal: [bizportal.co.il]
+  Reuters: [reuters.com]
+  Bloomberg: [bloomberg.com]
+  Times of Israel: [www.timesofisrael.com]   # excludes blogs. and fr. subdomains
+  Jerusalem Post: [jpost.com]
+  Haaretz: [haaretz.com]
+  Maalot S&P: [maalot.co.il]
+  Midroog: [midroog.co.il]
+  Ynet: [ynet.co.il]
+  Ynetnews: [ynetnews.com]
+
+# keep: all = every item in the window; keyword = only items whose title or
+# summary contains a config keyword; keyword_israel = keyword AND "Israel"
+rss_feeds:
+  - {source: Globes, name: Globes English news, url: "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725", keep: keyword}
+  - {source: Globes, name: Globes capital market, url: "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585", keep: keyword}
+  - {source: Globes, name: Globes real estate, url: "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=607", keep: keyword}
+  - {source: Globes, name: Globes Israel news, url: "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=9917", keep: keyword}
+  - {source: TheMarker, name: TheMarker all articles, url: "https://www.themarker.com/srv/tm-all-articles", keep: keyword}
+  - {source: Jerusalem Post, name: JPost banking and finance, url: "https://www.jpost.com/rss/rssbankingandfinance", keep: all}
+  - {source: Jerusalem Post, name: JPost business and innovation, url: "https://www.jpost.com/rss/rssbusinessandinnovation", keep: keyword}
+  - {source: Times of Israel, name: Times of Israel main, url: "https://www.timesofisrael.com/feed/", keep: keyword}
+  - {source: Bloomberg, name: Bloomberg economics, url: "https://feeds.bloomberg.com/economics/news.rss", keep: keyword_israel}
+  - {source: Bloomberg, name: Bloomberg markets, url: "https://feeds.bloomberg.com/markets/news.rss", keep: keyword_israel}
+  - {source: Ynet, name: Ynet domestic economy, url: "https://www.ynet.co.il/Integration/StoryRss429.xml", keep: keyword}
+  - {source: Ynet, name: Ynet real estate, url: "https://www.ynet.co.il/Integration/StoryRss8315.xml", keep: keyword}
+  - {source: Ynetnews, name: Ynetnews business, url: "https://www.ynetnews.com/Integration/StoryRss3085.xml", keep: keyword}
+
+# English Google News results are kept only if the title contains a config
+# keyword or key player name. Words, not exact phrases: all words of the keyword
+# must appear in the title, any order, ignoring word forms (plurals, possessives,
+# bank/banking, competition/competitor, lend/lending).
+# Hebrew results, direct RSS feeds and site: queries are not filtered.
+en_title_filter: true
+
+# Extra Google News "site:" queries for sources with no feed (all items kept)
+google_news_site_queries: [boi.org.il]

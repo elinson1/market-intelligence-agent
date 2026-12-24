@@ -1,0 +1,542 @@
+# markets/israel-renewables/config.yaml
+# Set up with /new-market; every list approved by Michael (01 Dec 2026).
+# The agent searches only the sources listed here and never adds sources by itself.
+
+market_id: israel-renewables
+market_name: Israeli Renewable Energy Market
+region:
+  market_region: Israel
+  company_origin: Any player active in the Israeli renewables market, wherever it comes from; only its Israeli projects
+    count in market figures
+languages:
+  search:
+  - Hebrew
+  - English
+  write: English
+sources:
+  official:
+  - Ministry of Energy and Infrastructure (משרד האנרגיה והתשתיות)
+  - Electricity Authority (רשות החשמל)
+  - Noga, Israel Independent System Operator (נגה)
+  - Israel Electric Corporation (IEC)
+  - Central Bureau of Statistics
+  - Planning Administration (מינהל התכנון)
+  - Israel Land Authority (רשות מקרקעי ישראל)
+  company_filings:
+  - Maya (TASE)
+  - Company investor relations pages and investor decks
+  international_bodies:
+  - International Energy Agency (IEA)
+  - International Renewable Energy Agency (IRENA)
+  - Ember
+  hebrew_press:
+  - Globes
+  - Calcalist
+  - TheMarker
+  - Bizportal
+  - Ynet
+  - ICE
+  english_press:
+  - Globes English
+  - Times of Israel
+  - Jerusalem Post
+  - CTech (Calcalist)
+  - Reuters
+  - Bloomberg
+  - pv magazine
+  - Renewables Now
+  - Ynetnews
+  rating_agencies:
+  - Maalot S&P
+  - Midroog
+deck_sources:
+- name: Government ministries and authorities (Ministry of Energy and Infrastructure, Electricity Authority)
+  domain: gov.il
+  use: targets, policy, tenders, tariffs, the electricity sector report
+- name: Planning Administration
+  domain: iplan.gov.il
+  use: national plans and approvals for solar, storage and dual-use projects
+- name: Israel Land Authority
+  domain: land.gov.il
+  use: land tenders and allocation for projects
+- name: Noga, Israel Independent System Operator
+  domain: noga-iso.co.il
+  use: generation mix, renewables share, grid connection queues
+- name: Israel Electric Corporation (IEC)
+  domain: iec.co.il
+  use: grid, connections, IEC reports
+- name: Central Bureau of Statistics
+  domain: cbs.gov.il
+  use: energy statistics
+- name: Maya (TASE)
+  domain: maya.tase.co.il
+  use: listed developers' results and immediate reports
+- name: International Energy Agency (IEA)
+  domain: iea.org
+  use: peer comparisons, country data
+- name: International Renewable Energy Agency (IRENA)
+  domain: irena.org
+  use: capacity statistics, costs
+- name: Ember
+  domain: ember-energy.org
+  use: electricity mix data for the peer comparison
+- name: Maalot S&P
+  domain: maalot.co.il
+  use: ratings of developers and project finance
+- name: Midroog
+  domain: midroog.co.il
+  use: ratings of developers and project finance
+# Added 1 Dec 2026 with Michael's approval (/build-deck): maya.tase.co.il cannot be read by the agent,
+# so filings come from static PDFs on mayafiles.tase.co.il and the developers' investor-relations sites.
+- name: Maya filing files (TASE)
+  domain: mayafiles.tase.co.il
+  use: static PDFs of listed companies' reports, immediate reports and prospectuses
+- name: Enlight Renewable Energy investor relations
+  domain: enlightenergy.co.il
+  use: Enlight reports and investor decks
+- name: Energix Renewable Energies investor relations
+  domain: energix-group.com
+  use: Energix reports and investor decks
+- name: Nofar Energy investor relations
+  domain: nofar-energy.com
+  use: Nofar reports and investor decks (ir.nofar-energy.com)
+- name: OPC Energy investor relations
+  domain: opc-energy.com
+  use: OPC reports and investor decks
+- name: Doral Energy investor relations
+  domain: doral-energy.com
+  use: Doral reports and investor decks
+- name: Shikun & Binui Energy
+  domain: shikunbinui.com
+  use: Shikun & Binui Energy pages only (the parent group's results are out of scope)
+- name: SEC EDGAR (Ellomay Capital filings)
+  domain: sec.gov
+  use: Ellomay Capital Form 20-F only (Israeli projects; approved by Michael 2 Dec 2026)
+keywords:
+  renewables_general:
+    he:
+    - אנרגיה מתחדשת
+    - אנרגיות מתחדשות
+    en:
+    - renewable energy
+    - clean energy
+  solar:
+    he:
+    - אנרגיה סולארית
+    - אנרגיה סולרית
+    - מתקנים סולאריים
+    - מתקנים סולריים
+    - חוות סולאריות
+    - חוות סולריות
+    en:
+    - solar power
+    - solar farm
+    - photovoltaic
+  rooftop_solar:
+    he:
+    - גגות סולאריים
+    - גגות סולריים
+    - פאנלים סולאריים
+    - פאנלים סולריים
+    en:
+    - rooftop solar
+  storage:
+    he:
+    - אגירת אנרגיה
+    - אגירת חשמל
+    - מתקני אגירה
+    en:
+    - energy storage
+    - battery storage
+  wind:
+    he:
+    - אנרגיית רוח
+    - טורבינות רוח
+    en:
+    - wind farm
+    - wind turbines
+  dual_use_and_agrivoltaics:
+    he:
+    - אגרו-וולטאי
+    - אגרו וולטאי
+    - אגרוולטאי
+    - דו-שימוש סולארי
+    - דו שימוש סולארי
+    - דו-שימוש סולרי
+    - דו שימוש סולרי
+    en:
+    - agrivoltaics
+    - dual-use solar
+  grid_and_connections:
+    he:
+    - חיבור לרשת החשמל
+    - רשת ההולכה
+    - חברת נגה
+    en:
+    - power grid
+    - grid connection
+  regulation_and_tenders:
+    he:
+    - רשות החשמל
+    - מכרז אגירה
+    - מכרז סולארי
+    - מכרז סולרי
+    en:
+    - Electricity Authority
+    - energy ministry tender
+  electricity_market:
+    he:
+    - משק החשמל
+    - יצרני חשמל פרטיים
+    - תעריף החשמל
+    en:
+    - electricity market
+    - private power producers
+    - electricity tariff
+  data_centres:
+    he:
+    - חוות שרתים
+    - חוות השרתים
+    - מרכזי נתונים
+    en:
+    - data center
+    - data centre
+  project_finance_and_deals:
+    he:
+    - מימון פרויקטים
+    - פרויקט סולארי
+    - פרויקט סולרי
+    en:
+    - project finance energy
+    - renewable energy deal
+key_players:
+  listed_developers:
+  - Enlight Renewable Energy (Enlight)
+  - Doral Energy (Doral)
+  - Energix Renewable Energies (Energix)
+  - Nofar Energy (Nofar)
+  - OPC Energy (OPC)
+  - Shikun & Binui Energy
+  - Ellomay Capital (Ellomay)
+  - Prime Energy
+  - Solegreen
+  - Econergy Renewable Energy (Econergy)
+  - Meshek Energy
+  - Shamir Energy Group (Shamir Energy)
+  - Afcon Renewable Energies
+  other_developers:
+  - Arava Power
+  - EDF Renewables Israel
+  contractors_and_installers:
+  - Electra Renewable Energies
+  - Nextcom
+  power_producers_and_utilities:
+  - Israel Electric Corporation (IEC)
+  - Dorad Energy (Dorad)
+  - Dalia Energy
+  - Edeltech
+  - Generation Capital
+  - PowerGen
+  storage_and_technology:
+  - SolarEdge
+  - Augwind
+  - Brenmiller Energy (Brenmiller)
+  - Ormat Technologies (Ormat)
+  regulators_and_system:
+  - Electricity Authority
+  - Ministry of Energy and Infrastructure
+  - Noga, Israel Independent System Operator (Noga)
+  - Planning Administration
+  - Israel Land Authority
+player_notes:
+  Econergy Renewable Energy: 'Projects in Italy, the UK, Romania, Poland, Germany, Spain and Greece, none in Israel
+    (econergytech.com, opened 1 Dec 2026). Its capacity is not Israeli capacity: never count it in Israeli market
+    size.'
+  Ellomay Capital: 'Controlled by Nofar (45.9%) since early 2026 (purchase of 45.85% consummated 4 Mar 2026, Ellomay
+    20-F FY2025), still listed (NYSE American: ELLO). Mostly European assets; count only its projects in Israel in
+    Israeli market size: at 31 Dec 2025 no renewable plant operating in Israel (Talmei Yosef 9 MW sold 2 Jun 2024);
+    Manara pumped storage 156 MW (83.3%) under construction counts as storage; Dorad 16.875% is gas.'
+  All developers: Israeli market size counts only projects in Israel. Several developers report group capacity that
+    includes projects abroad; always use the Israeli figure, or flag it as not disclosed.
+  SolarEdge and Ormat: Technology and storage players; never in results_groups.
+  Shamir Energy Group: 'Not listed yet (TASE IPO prospectus filed, Globes 30 Nov 2026). Mostly gas power (Alon Tavor
+    33.3%, Kesem 53%); renewables: Negev 1 solar with storage (30%, Israel) and a project in Lithuania (abroad).'
+  Afcon Renewable Energies: 'Afcon Holdings'' renewables arm, reported heading to TASE (name from a Bizportal headline,
+    not yet confirmed); builds storage in Israel. ''Afcon'' alone is the parent (engineering, defence, communications):
+    not matched.'
+  Nextcom: Builds solar and storage farms for clients (EPC) in Israel; not an owner. Also a telecom contractor.
+  Edeltech: Gas-fired private power producer (Dorad stake, Sorek tender); no renewables. Followed for the electricity
+    market.
+  Shikun & Binui Energy: 'Being sold to Generation Capital, through its subsidiary PowerGen, for NIS 4.45B (signed
+    29 Jul 2026, Globes); needs Electricity Authority approval and steps with the Competition Authority. Not closed as
+    of 4 Oct 2026; closing not confirmed on Maya (checked 1 Dec 2026). Shikun & Binui group results (the parent:
+    construction and real estate) are out of scope; only Shikun & Binui Energy''s own results count.'
+  Generation Capital: 'Infrastructure investment fund (TASE: GNRS), buying Shikun & Binui Energy through PowerGen
+    (Globes, 29 Jul 2026). Its results cover all its infrastructure holdings, not only energy: not in results_groups.'
+  PowerGen: Generation Capital's energy subsidiary, the buyer in the Shikun & Binui Energy deal (Globes, 29 Jul 2026).
+  Mivtach Shamir: '"Mivtach Shamir" (מבטח שמיר) is an investment holding company, not Shamir Energy Group: its news
+    is out of scope.'
+key_players_he:
+  Enlight:
+    search: אנלייט
+    match:
+    - אנלייט
+  Doral:
+    search: דוראל אנרגיה
+    match:
+    - דוראל אנרגיה
+    - קבוצת דוראל
+  Energix:
+    search: אנרג'יקס
+    match:
+    - אנרג'יקס
+    - אנרגיקס
+  Nofar:
+    search: נופר אנרג'י
+    match:
+    - נופר אנרג'י
+    - נופר אנרגיה
+  OPC:
+    search: או.פי.סי אנרגיה
+    match:
+    - או.פי.סי
+    - OPC
+  Shikun & Binui Energy:
+    search: שיכון ובינוי אנרגיה
+    match:
+    - שיכון ובינוי אנרגיה
+  Ellomay:
+    search: אלומיי
+    match:
+    - אלומיי
+  Prime Energy:
+    search: פריים אנרג'י
+    match:
+    - פריים אנרג'י
+    - פריים אנרגיה
+  Solegreen:
+    search: סולגרין
+    match:
+    - סולגרין
+  Econergy:
+    search: אקונרג'י
+    match:
+    - אקונרג'י
+    - אקונרגי
+  Meshek Energy:
+    search: משק אנרגיה אנרגיות מתחדשות
+    match:
+    - משק אנרגיה
+  Arava Power:
+    search: ערבה פאוור
+    match:
+    - ערבה פאוור
+  EDF Renewables:
+    match:
+    - EDF
+  Electra Renewable Energies:
+    search: אלקטרה אנרגיות מתחדשות
+    match:
+    - אלקטרה אנרגיות מתחדשות
+  Dorad:
+    search: דוראד
+    match:
+    - דוראד
+  Dalia Energy:
+    match:
+    - דליה אנרגיה
+    - דליה אנרגיות
+  SolarEdge:
+    search: סולאראדג'
+    match:
+    - סולאראדג'
+    - סולארעדג'
+    - SolarEdge
+  Augwind:
+    search: אוגווינד
+    match:
+    - אוגווינד
+  Brenmiller:
+    match:
+    - ברנמילר
+  Ormat:
+    search: אורמת
+    match:
+    - אורמת
+  Shamir Energy:
+    search: שמיר אנרגיה
+    match:
+    - שמיר אנרגיה
+  Generation Capital:
+    search: ג'נריישן קפיטל
+    match:
+    - ג'נריישן קפיטל
+    - ג׳נריישן קפיטל
+    - קרן ג'נריישן
+  PowerGen:
+    search: פאוורג'ן
+    match:
+    - פאוורג'ן
+    - PowerGen
+  Afcon Renewable Energies:
+    search: אפקון אנרגיות מתחדשות
+    match:
+    - אפקון אנרגיות מתחדשות
+    - אפקון אנרגיות
+  Nextcom:
+    search: נקסטקום
+    match:
+    - נקסטקום
+  Edeltech:
+    match:
+    - אדלטק
+metrics:
+  market_value: Annual value of renewable generation in Israel (NIS), from generation and prices; Est. where calculated
+  installed_capacity: Installed renewable capacity in Israel (MW), by technology (utility solar, rooftop, dual use,
+    wind) and its growth
+  generation_share: Renewables' share of electricity generation (latest full year and latest months) against the
+    government targets
+  storage: Storage capacity installed, under construction and awarded (MW and MWh)
+  pipeline: Projects under construction, approved, and waiting for grid connection (MW); the connection backlog;
+    curtailment (MWh, or % of solar output cut)
+  tenders: Tender results by technology, capacity awarded (MW) and prices (agorot per kWh)
+  market_shares: Developers' shares of Israeli installed renewable capacity (Israeli projects only)
+  developer_performance: Revenue, EBITDA and Israeli capacity of the listed developers
+  electricity_prices: Electricity tariff, wholesale prices and the private producers' share of generation
+  investment: Investment and project finance raised for Israeli renewables (NIS)
+  land_and_planning: Land allocated and capacity in approved plans (dunams, MW)
+  comparison: Renewables' share of electricity in Israel against peers (OECD average, EU average, and sunny peers
+    such as Greece, Spain, Cyprus and Jordan), from Ember or the IEA
+new_releases_to_watch:
+- Electricity Authority tender results, decisions on quotas and tariffs, and its yearly report on the electricity
+  sector
+- Noga generation data (renewables share, curtailment) and grid connection reports
+- Ministry of Energy and Infrastructure renewables targets and progress reports
+- Listed developers' quarterly and annual results
+- Central Bureau of Statistics energy releases
+- Israel Land Authority land tenders and Planning Administration approvals for renewables and storage
+- International data with Israel figures (Ember, IRENA, IEA yearly releases)
+digest:
+  scope: renewable electricity in Israel (solar, rooftop, dual use, wind), storage, the grid and connections, electricity
+    market rules and prices, tenders, land and planning for projects, developers and their results, and project
+    finance and deals for Israeli projects. Major deals and projects abroad by the listed developers may appear
+    only in Also worth knowing, marked "(abroad)", never in Top news or in Israeli market figures.
+    Gas-fired power (stations, gas supply, IPOs and finance of mainly gas companies) appears only
+    in Also worth knowing, and only when a company in a results_groups group, in
+    key_players.other_developers or in key_players.contractors_and_installers, or grid capacity,
+    is involved. Companies in key_players.power_producers_and_utilities (IEC, Dorad, PowerGen and
+    the others there) do not count. Otherwise gas power is left out
+  ranking:
+  - official decisions and data (Electricity Authority, Ministry of Energy, Noga)
+  - tenders and their results
+  - listed developers' results
+  - grid, connections and curtailment
+  - major deals and project finance
+  - storage
+  - planning and land
+  results_groups:
+  - listed_developers
+  results_roundup_example: a Globes or Calcalist roundup of renewable developers' results
+  currency: NIS
+exclude_phrases:
+- solar eclipse
+- solar system
+- solar flare
+- solar storm
+en_query_suffix: Israel
+week_start: sunday
+collector_task_since: 2026-12-01   # the day the scheduled collector task was created
+lookback_days: 7
+repeat_check_weeks: 5
+repeat_title_similarity: 0.85
+en_title_filter: true
+gn_pause_seconds: 3
+deck_only_sources:
+- Maya (TASE)
+- Maalot S&P
+- Midroog
+source_domains:
+  Government (Ministry of Energy and Infrastructure, Electricity Authority):
+  - www.gov.il
+  Planning Administration:
+  - iplan.gov.il
+  Israel Land Authority:
+  - land.gov.il
+  Central Bureau of Statistics:
+  - cbs.gov.il
+  Noga, Israel Independent System Operator:
+  - noga-iso.co.il
+  Israel Electric Corporation (IEC):
+  - iec.co.il
+  Globes:
+  - globes.co.il
+  Calcalist:
+  - calcalist.co.il
+  CTech (Calcalist):
+  - calcalistech.com
+  TheMarker:
+  - themarker.com
+  Bizportal:
+  - bizportal.co.il
+  Ynet:
+  - ynet.co.il
+  Times of Israel:
+  - www.timesofisrael.com
+  Jerusalem Post:
+  - jpost.com
+  Reuters:
+  - reuters.com
+  Bloomberg:
+  - bloomberg.com
+  pv magazine:
+  - pv-magazine.com
+  Renewables Now:
+  - renewablesnow.com
+  Ynetnews:
+  - ynetnews.com
+  ICE:
+  - ice.co.il
+rss_feeds:
+- source: Globes
+  name: Globes English news
+  url: https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=1725
+  keep: keyword
+- source: Globes
+  name: Globes capital market
+  url: https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585
+  keep: keyword
+- source: Globes
+  name: Globes real estate
+  url: https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=607
+  keep: keyword
+- source: TheMarker
+  name: TheMarker all articles
+  url: https://www.themarker.com/srv/tm-all-articles
+  keep: keyword
+- source: Jerusalem Post
+  name: JPost business and innovation
+  url: https://www.jpost.com/rss/rssbusinessandinnovation
+  keep: keyword
+- source: Ynet
+  name: Ynet domestic economy
+  url: https://www.ynet.co.il/Integration/StoryRss429.xml
+  keep: keyword
+- source: Ynetnews
+  name: Ynetnews business
+  url: https://www.ynetnews.com/Integration/StoryRss3085.xml
+  keep: keyword
+- source: pv magazine
+  name: pv magazine global
+  url: https://www.pv-magazine.com/feed/
+  keep: keyword_region
+- source: pv magazine
+  name: pv magazine Middle East
+  url: https://www.pv-magazine.com/region/middle-east/feed/
+  keep: keyword_region
+source_reliability:
+  ICE: medium
+region_title_sources:
+- Renewables Now
+- Reuters
+- Bloomberg
+- pv magazine

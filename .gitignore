@@ -1,0 +1,36 @@
+# Secrets: the Gmail app password and Claude token live only in .env, never in the repo
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Run logs and saved emails: they can hold the digest and email addresses
+logs/
+*.eml
+*.log
+
+# Old versions and internal notes
+archive/
+later.md
+
+# Market data (news, digests, decks, saved third-party sources, backups) stays on
+# this PC. Only each market's config.yaml is shared.
+/markets/*/*
+!/markets/*/config.yaml
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Temporary and system files
+~$*
+*.tmp
+*.lock
+.DS_Store
+Thumbs.db
+desktop.ini

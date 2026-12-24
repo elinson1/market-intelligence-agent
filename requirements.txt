@@ -1,0 +1,9 @@
+# Python 3.12 on Windows. Install with: py -m pip install -r requirements.txt
+feedparser==6.0.14
+lxml==5.2.1
+openpyxl==3.1.5
+pillow==10.4.0
+python-pptx==1.0.2
+pywin32>=305; sys_platform == "win32"
+PyYAML==6.0.1
+requests==2.32.3
