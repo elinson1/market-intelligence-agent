@@ -10,6 +10,20 @@ It uses your Claude subscription through Claude Code, not a Claude API key.
 
 ## Examples
 
+**Market report** (three of its 40 slides)
+
+![Market size slide with two charts and a So what panel](examples/images/report-market-size.png)
+
+| Segments | Risks |
+|---|---|
+| ![Segments slide with a doughnut chart and a table](examples/images/report-segments.png) | ![Risk matrix slide](examples/images/report-risks.png) |
+
+**Weekly digest** (top of the email)
+
+<img src="examples/images/weekly-digest.png" alt="Weekly digest email with top news, explanations and source links" width="600">
+
+**Full files**
+
 - [Weekly digest: Israeli credit, 13 to 19 December 2026](examples/israeli-credit-digest-2026-12-23.html) (shortened: one story and the internal run note were removed). Download it and open it in a browser.
 - [Market report: Israeli renewable energy, December 2026](examples/israel-renewables-report-2026-12.pptx)
 
